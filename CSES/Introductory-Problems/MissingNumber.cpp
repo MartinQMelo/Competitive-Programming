@@ -4,17 +4,16 @@ using namespace std;
 int main(void) {
     long long n;
     cin >> n;
+    vector<long long> v(n- 1);
 
-    vector<long long> vet(n - 1);
-    for(int i = 0; i < n - 1; i++) {
-        cin >> vet[i];
+    for (int i = 0; i < n - 1; i++) {
+        cin >> v[i];
     }
-    sort(vet.begin(), vet.end());
-    
-    for (int i = 0; i < n; i++) {
-        if (i + 1 != vet[i]) {
-            cout << i + 1 << "\n";
-            return 0;
-        }
+    sort(v.begin(), v.end());
+
+    int j = 0;
+    for (int i = 1; i <= n; i++) {
+        if (i != v[j] || j == n - 1) cout << i;
+        else j++;
     }
 }
